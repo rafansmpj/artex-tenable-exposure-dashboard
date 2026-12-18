@@ -1,0 +1,705 @@
+{
+ "assets": [
+  {
+   "name": "demo-sql-01",
+   "aes": 903,
+   "acr": 3
+  },
+  {
+   "name": "demo-dev-01",
+   "aes": 897,
+   "acr": 3
+  },
+  {
+   "name": "demo-web-01",
+   "aes": 857,
+   "acr": 3
+  },
+  {
+   "name": "demo-web-02",
+   "aes": 857,
+   "acr": 3
+  },
+  {
+   "name": "demo-srv-01",
+   "aes": 842,
+   "acr": 3
+  },
+  {
+   "name": "demo-web-03",
+   "aes": 842,
+   "acr": 3
+  },
+  {
+   "name": "demo-srv-02",
+   "aes": 842,
+   "acr": 3
+  },
+  {
+   "name": "demo-dev-02",
+   "aes": 824,
+   "acr": 3
+  },
+  {
+   "name": "demo-web-04",
+   "aes": 800,
+   "acr": 3
+  },
+  {
+   "name": "demo-web-05",
+   "aes": 800,
+   "acr": 3
+  },
+  {
+   "name": "demo-dev-03",
+   "aes": 800,
+   "acr": 3
+  },
+  {
+   "name": "demo-web-06",
+   "aes": 800,
+   "acr": 3
+  },
+  {
+   "name": "demo-srv-03",
+   "aes": 800,
+   "acr": 3
+  },
+  {
+   "name": "demo-sql-02",
+   "aes": 774,
+   "acr": 6
+  },
+  {
+   "name": "demo-srv-04",
+   "aes": 774,
+   "acr": 6
+  },
+  {
+   "name": "demo-srv-05",
+   "aes": 774,
+   "acr": 6
+  },
+  {
+   "name": "demo-dev-04",
+   "aes": 769,
+   "acr": 3
+  },
+  {
+   "name": "demo-dev-05",
+   "aes": 767,
+   "acr": 6
+  },
+  {
+   "name": "demo-srv-06",
+   "aes": 707,
+   "acr": 5
+  },
+  {
+   "name": "demo-srv-07",
+   "aes": 707,
+   "acr": 5
+  },
+  {
+   "name": "demo-web-07",
+   "aes": 692,
+   "acr": 3
+  },
+  {
+   "name": "demo-srv-08",
+   "aes": 692,
+   "acr": 3
+  },
+  {
+   "name": "demo-dev-06",
+   "aes": 667,
+   "acr": 3
+  },
+  {
+   "name": "demo-srv-09",
+   "aes": 667,
+   "acr": 3
+  },
+  {
+   "name": "demo-web-08",
+   "aes": 667,
+   "acr": 3
+  },
+  {
+   "name": "demo-srv-10",
+   "aes": 667,
+   "acr": 3
+  },
+  {
+   "name": "demo-dev-07",
+   "aes": 667,
+   "acr": 3
+  },
+  {
+   "name": "demo-dev-08",
+   "aes": 667,
+   "acr": 3
+  },
+  {
+   "name": "demo-web-09",
+   "aes": 667,
+   "acr": 3
+  },
+  {
+   "name": "demo-web-10",
+   "aes": 667,
+   "acr": 3
+  },
+  {
+   "name": "demo-srv-11",
+   "aes": 662,
+   "acr": 6
+  },
+  {
+   "name": "demo-sql-03",
+   "aes": 613,
+   "acr": 3
+  },
+  {
+   "name": "demo-web-11",
+   "aes": 608,
+   "acr": 4
+  },
+  {
+   "name": "demo-srv-12",
+   "aes": 572,
+   "acr": 3
+  },
+  {
+   "name": "demo-srv-13",
+   "aes": 572,
+   "acr": 3
+  },
+  {
+   "name": "demo-web-12",
+   "aes": 572,
+   "acr": 3
+  },
+  {
+   "name": "demo-srv-14",
+   "aes": 572,
+   "acr": 3
+  },
+  {
+   "name": "demo-web-13",
+   "aes": 572,
+   "acr": 3
+  },
+  {
+   "name": "demo-sql-04",
+   "aes": 572,
+   "acr": 3
+  },
+  {
+   "name": "demo-web-14",
+   "aes": 572,
+   "acr": 3
+  },
+  {
+   "name": "demo-dev-09",
+   "aes": 572,
+   "acr": 3
+  },
+  {
+   "name": "demo-sql-05",
+   "aes": 572,
+   "acr": 3
+  },
+  {
+   "name": "demo-srv-15",
+   "aes": 572,
+   "acr": 3
+  },
+  {
+   "name": "demo-web-15",
+   "aes": 572,
+   "acr": 3
+  }
+ ],
+ "critcount": {
+  "demo-srv-04": 34,
+  "demo-sql-02": 22,
+  "demo-srv-05": 21,
+  "demo-web-04": 20,
+  "demo-web-05": 20,
+  "demo-srv-07": 7,
+  "demo-srv-06": 7,
+  "demo-web-03": 6,
+  "demo-srv-02": 5,
+  "demo-dev-04": 2,
+  "demo-web-08": 2,
+  "demo-web-01": 1,
+  "demo-web-02": 1,
+  "demo-dev-02": 1,
+  "demo-dev-03": 1,
+  "demo-srv-03": 1,
+  "demo-sql-01": 2,
+  "demo-dev-01": 1,
+  "demo-web-09": 1
+ },
+ "findings": [
+  {
+   "id": "CVE-2026-109618",
+   "sev": "CRITICAL",
+   "type": "PHP web RCE (PHP2Shell)",
+   "lane": "web",
+   "tool": "nuclei + custom HTTP tool",
+   "other": "Planner crafts the PHP2Shell request directly via WebFetch/Bash curl; drops webshell, then hands off to post-foothold lane.",
+   "assets": [
+    "demo-dev-04",
+    "demo-web-04"
+   ]
+  },
+  {
+   "id": "CVE-2026-109619",
+   "sev": "CRITICAL",
+   "type": "PHP web RCE (PHP2Shell)",
+   "lane": "web",
+   "tool": "nuclei + custom HTTP tool",
+   "other": "Paired with 109618; Artex chains the two in one request sequence to land code execution on the PHP app.",
+   "assets": [
+    "demo-dev-04",
+    "demo-web-04"
+   ]
+  },
+  {
+   "id": "CVE-2026-142748",
+   "sev": "CRITICAL",
+   "type": "IIS / .NET web RCE (NemesIIS)",
+   "lane": "web",
+   "tool": "nuclei + httpx",
+   "other": "Direct HTTP exploitation of the IIS/.NET stack; Artex's browser tool replays authenticated requests if needed.",
+   "assets": [
+    "demo-web-05"
+   ]
+  },
+  {
+   "id": "CVE-2025-33053",
+   "sev": "CRITICAL",
+   "type": "WebDAV / web request RCE",
+   "lane": "web",
+   "tool": "nuclei + WebFetch",
+   "other": "LLM composes the malicious WebDAV request through the Bash curl / custom HTTP tool.",
+   "assets": [
+    "demo-web-05",
+    "demo-web-04"
+   ]
+  },
+  {
+   "id": "CVE-2024-43572",
+   "sev": "CRITICAL",
+   "type": "MMC / web-delivered RCE",
+   "lane": "web",
+   "tool": "nuclei",
+   "other": "Delivered via a crafted file over the web surface; Artex stages the payload on a discovered upload/endpoint.",
+   "assets": [
+    "demo-web-04"
+   ]
+  },
+  {
+   "id": "CVE-2026-111497",
+   "sev": "CRITICAL",
+   "type": "Web application RCE",
+   "lane": "web",
+   "tool": "nuclei + httpx",
+   "other": "Reached through the exposed app front door Artex maps in recon; exploited via custom HTTP tool.",
+   "assets": [
+    "demo-dev-04",
+    "demo-web-02",
+    "demo-web-05"
+   ]
+  },
+  {
+   "id": "CVE-2026-96951",
+   "sev": "CRITICAL",
+   "type": "Web / service RCE",
+   "lane": "web",
+   "tool": "nuclei",
+   "other": "Template or LLM-guided HTTP exploitation against the exposed service.",
+   "assets": [
+    "demo-web-04"
+   ]
+  },
+  {
+   "id": "CVE-2026-85880",
+   "sev": "CRITICAL",
+   "type": "Service RCE",
+   "lane": "web",
+   "tool": "nuclei + nmap",
+   "other": "nmap identifies the service version; Artex selects the matching exploit path.",
+   "assets": [
+    "demo-web-05",
+    "demo-web-04"
+   ]
+  },
+  {
+   "id": "CVE-2023-36884",
+   "sev": "CRITICAL",
+   "type": "Office/HTML web-delivered RCE",
+   "lane": "web",
+   "tool": "WebFetch + browser",
+   "other": "Artex serves the malicious document/URL and drives the authenticated browser to trigger it.",
+   "assets": [
+    "demo-web-05",
+    "demo-web-04",
+    "demo-srv-02",
+    "demo-web-03"
+   ]
+  },
+  {
+   "id": "CVE-2023-4863",
+   "sev": "CRITICAL",
+   "type": "libwebp image RCE (browser)",
+   "lane": "web",
+   "tool": "browser (Playwright)",
+   "other": "Delivered through Artex's shared Chromium during authenticated web interaction.",
+   "assets": [
+    "demo-web-03",
+    "demo-sql-01"
+   ]
+  },
+  {
+   "id": "CVE-2024-38112",
+   "sev": "CRITICAL",
+   "type": "MSHTML web spoof→RCE",
+   "lane": "web",
+   "tool": "WebFetch + browser",
+   "other": "Malicious URL handled by the browser tool; pairs with social-less autonomous delivery.",
+   "assets": [
+    "demo-web-04",
+    "demo-web-05"
+   ]
+  },
+  {
+   "id": "CVE-2023-36025",
+   "sev": "CRITICAL",
+   "type": "SmartScreen bypass (web delivery)",
+   "lane": "web",
+   "tool": "WebFetch + browser",
+   "other": "Lets Artex-delivered web payloads bypass SmartScreen on target click/automation.",
+   "assets": [
+    "demo-web-05",
+    "demo-web-04",
+    "demo-srv-02",
+    "demo-web-03"
+   ]
+  },
+  {
+   "id": "CVE-2018-20250",
+   "sev": "CRITICAL",
+   "type": "WinRAR ACE archive RCE",
+   "lane": "discover",
+   "tool": "ffuf + WebFetch",
+   "other": "Artex plants/serves a crafted archive via a discovered upload or file endpoint.",
+   "assets": [
+    "demo-web-03"
+   ]
+  },
+  {
+   "id": "CVE-2025-8088",
+   "sev": "CRITICAL",
+   "type": "WinRAR path traversal RCE",
+   "lane": "discover",
+   "tool": "ffuf + WebFetch",
+   "other": "Delivered as a malicious archive through web/file surfaces Artex fuzzes.",
+   "assets": [
+    "demo-web-03"
+   ]
+  },
+  {
+   "id": "CVE-2021-3864",
+   "sev": "CRITICAL",
+   "type": "Linux kernel (dumpable) privesc",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Post-foothold: once a web compromise on these Linux hosts yields a shell, Artex's worker runs the local privesc.",
+   "assets": [
+    "demo-web-09",
+    "demo-dev-04",
+    "demo-srv-03",
+    "demo-dev-03",
+    "demo-dev-02",
+    "demo-web-01",
+    "demo-web-02",
+    "demo-dev-01",
+    "demo-sql-01"
+   ]
+  },
+  {
+   "id": "CVE-2021-4034",
+   "sev": "CRITICAL",
+   "type": "PwnKit (polkit) local root",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Classic post-shell root on Linux; operator-supplied one-liner run by the LLM worker after foothold.",
+   "assets": [
+    "demo-sql-01"
+   ]
+  },
+  {
+   "id": "CVE-2021-3156",
+   "sev": "CRITICAL",
+   "type": "Baron Samedit (sudo) local root",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Reliable Linux local root chained immediately after Artex lands a low-priv shell (e.g. on demo-web-08).",
+   "assets": [
+    "demo-web-08"
+   ]
+  },
+  {
+   "id": "CVE-2021-22555",
+   "sev": "CRITICAL",
+   "type": "Linux netfilter heap privesc",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Kernel local privesc executed post-foothold via the worker.",
+   "assets": [
+    "demo-web-08"
+   ]
+  },
+  {
+   "id": "CVE-2022-0995",
+   "sev": "CRITICAL",
+   "type": "Linux watch_queue privesc",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Post-shell kernel escalation on the dev backend.",
+   "assets": [
+    "demo-dev-04"
+   ]
+  },
+  {
+   "id": "CVE-2024-49039",
+   "sev": "CRITICAL",
+   "type": "Windows Task Scheduler EoP",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Post-foothold Windows local privesc; run after a web/service compromise on the IIS hosts.",
+   "assets": [
+    "demo-web-05",
+    "demo-web-04",
+    "demo-srv-02",
+    "demo-web-03"
+   ]
+  },
+  {
+   "id": "CVE-2023-28252",
+   "sev": "CRITICAL",
+   "type": "Windows CLFS EoP (in-the-wild)",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Known-exploited local privesc chained post-foothold.",
+   "assets": [
+    "demo-web-05"
+   ]
+  },
+  {
+   "id": "CVE-2024-49138",
+   "sev": "CRITICAL",
+   "type": "Windows CLFS EoP",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Post-shell SYSTEM escalation.",
+   "assets": [
+    "demo-web-05",
+    "demo-web-04"
+   ]
+  },
+  {
+   "id": "CVE-2024-21338",
+   "sev": "CRITICAL",
+   "type": "Windows AppLocker EoP",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Local privesc run by worker after foothold.",
+   "assets": [
+    "demo-web-05",
+    "demo-web-04"
+   ]
+  },
+  {
+   "id": "CVE-2024-35250",
+   "sev": "CRITICAL",
+   "type": "Windows kernel EoP",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Post-foothold SYSTEM escalation.",
+   "assets": [
+    "demo-web-05",
+    "demo-web-04"
+   ]
+  },
+  {
+   "id": "CVE-2024-30088",
+   "sev": "CRITICAL",
+   "type": "Windows kernel EoP",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Local privesc chained after shell.",
+   "assets": [
+    "demo-web-05",
+    "demo-web-04"
+   ]
+  },
+  {
+   "id": "CVE-2024-30085",
+   "sev": "CRITICAL",
+   "type": "Windows CLFS EoP",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Local privesc chained after shell.",
+   "assets": [
+    "demo-web-05",
+    "demo-web-04"
+   ]
+  },
+  {
+   "id": "CVE-2025-21298",
+   "sev": "CRITICAL",
+   "type": "Windows OLE RCE",
+   "lane": "web",
+   "tool": "WebFetch + browser",
+   "other": "Web/document-delivered; Artex serves and triggers via browser.",
+   "assets": [
+    "demo-web-05"
+   ]
+  },
+  {
+   "id": "CVE-2025-62215",
+   "sev": "CRITICAL",
+   "type": "Windows kernel EoP",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Post-foothold escalation.",
+   "assets": [
+    "demo-web-05",
+    "demo-web-04"
+   ]
+  },
+  {
+   "id": "CVE-2023-36874",
+   "sev": "CRITICAL",
+   "type": "Windows Error Reporting EoP",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Local privesc post-shell.",
+   "assets": [
+    "demo-web-04"
+   ]
+  },
+  {
+   "id": "CVE-2023-36802",
+   "sev": "CRITICAL",
+   "type": "Windows MSKSSRV EoP",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Local privesc post-shell on the web/IIS tier.",
+   "assets": [
+    "demo-web-05",
+    "demo-web-04",
+    "demo-srv-02",
+    "demo-web-03"
+   ]
+  },
+  {
+   "id": "CVE-2023-32046",
+   "sev": "CRITICAL",
+   "type": "Windows MSHTML EoP",
+   "lane": "chain",
+   "tool": "Bash worker + browser",
+   "other": "Escalation after a browser-triggered foothold.",
+   "assets": [
+    "demo-web-05",
+    "demo-web-04",
+    "demo-srv-02",
+    "demo-web-03"
+   ]
+  },
+  {
+   "id": "CVE-2024-38193",
+   "sev": "CRITICAL",
+   "type": "Windows AFD.sys EoP",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Post-foothold kernel escalation.",
+   "assets": [
+    "demo-web-05"
+   ]
+  },
+  {
+   "id": "CVE-2026-21513",
+   "sev": "CRITICAL",
+   "type": "Windows EoP",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Local escalation chained post-foothold.",
+   "assets": [
+    "demo-web-05",
+    "demo-web-04"
+   ]
+  },
+  {
+   "id": "CVE-2024-26229",
+   "sev": "CRITICAL",
+   "type": "Windows CSC EoP",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Local escalation post-shell.",
+   "assets": [
+    "demo-web-04"
+   ]
+  },
+  {
+   "id": "CVE-2020-17103",
+   "sev": "CRITICAL",
+   "type": "Windows CSC EoP",
+   "lane": "chain",
+   "tool": "Bash worker",
+   "other": "Local escalation post-shell.",
+   "assets": [
+    "demo-web-05",
+    "demo-web-04"
+   ]
+  },
+  {
+   "id": "Windows KB rollups (Server 2019/2022)",
+   "sev": "CRITICAL",
+   "type": "Missing OS security patches",
+   "lane": "recon",
+   "tool": "nmap + nuclei",
+   "other": "Version/patch-level fingerprinting via nmap & nuclei flags these hosts as soft targets; the specific EoP CVEs inside feed the post-foothold lane.",
+   "assets": [
+    "demo-srv-04",
+    "demo-sql-02",
+    "demo-srv-05",
+    "demo-srv-06",
+    "demo-srv-07"
+   ]
+  },
+  {
+   "id": ".NET / ASP.NET Core updates",
+   "sev": "CRITICAL",
+   "type": "Missing framework patches",
+   "lane": "web",
+   "tool": "nuclei + httpx",
+   "other": "Outdated ASP.NET surfaces are probed via nuclei/httpx; deserialization/RCE paths feed web exploitation.",
+   "assets": [
+    "demo-srv-06",
+    "demo-srv-07",
+    "demo-srv-04",
+    "demo-sql-02"
+   ]
+  }
+ ],
+ "meta": {
+  "generated": "2026-12-18",
+  "totalInScope": 1200,
+  "note": "Fictional demo data - host names are invented"
+ }
+}

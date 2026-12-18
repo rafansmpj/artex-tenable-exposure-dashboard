@@ -1,0 +1,34 @@
+name: "ARTEX x Tenable Offensive Exposure Dashboard"
+author: "Rafael Mello - Tenable Senior Security Engineer"
+description: >
+  Offensive exposure dashboard built from the Tenable MCP (Tenable One / Exposure Management). Pulls in-scope assets
+  with an Asset Criticality Rating (ACR) of 8 or lower, ranks them by Asset Exposure Score (AES), collects their active
+  critical/high findings ranked by VPR, and maps each finding to one of six capability lanes of the Artex AI agentic
+  offensive framework (github.com/BaaRai/ARTEX): network recon, web/API exploitation, injection, content discovery,
+  binary analysis and post-foothold chaining. Shows how the environment could be attacked by an autonomous LLM-driven
+  pentest platform, which assets are the softest targets, and a plausible kill chain, with an honest-gaps panel. Mappings
+  are informed inferences, not claimed Artex modules. Standalone dark, Tenable-branded HTML dashboard. Analysis only:
+  never runs Artex, exploits or scans. Read-only.
+version: "1.0.0"
+license: "MIT"
+type: "skill"
+tier: "unreviewed"
+tags:
+  - "tenable-one"
+  - "exposure-management"
+  - "artex"
+  - "offensive-security"
+  - "red-team"
+  - "attack-surface"
+  - "acr"
+  - "aes"
+  - "vpr"
+  - "mitre-style-mapping"
+  - "ai-pentest"
+  - "executive-dashboard"
+  - "claude-code"
+framework: "Claude Code SKILL"
+integrations:
+  - "Tenable"
+  - "Anthropic"
+date_added: 2026-12-18

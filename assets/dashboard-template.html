@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARTEX × Tenable — Offensive Exposure Dashboard</title>
+<style>
+  :root{
+    /* Tenable brand palette — charcoal #1e2426 ink + volt-lime #e7ff00 signature accent */
+    --bg:#14191a; --panel:#1e2426; --panel2:#181d1f; --line:#2f3739;
+    --txt:#eef1f0; --muted:#97a2a4; --dim:#6a7476;
+    --crit:#ff5460; --high:#ff9f43; --med:#ffd166; --low:#3ddc97; --info:#5b9cff;
+    --artex:#e7ff00; --artex2:#9fe870; --accent:#e7ff00;
+    --chip:#262d2f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(1200px 600px at 85% -5%, rgba(231,255,0,.12), transparent 60%),
+      radial-gradient(900px 500px at 0% 0%, rgba(159,232,112,.08), transparent 55%),
+      var(--bg);
+    color:var(--txt);font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  a{color:var(--artex2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1320px;margin:0 auto;padding:28px 22px 80px}
+  header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:8px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--artex),var(--artex2));
+    display:grid;place-items:center;font-weight:800;font-size:20px;color:#1e2426;box-shadow:0 8px 30px rgba(231,255,0,.4)}
+  h1{font-size:22px;margin:0;letter-spacing:.3px}
+  .sub{color:var(--muted);font-size:12.5px;margin-top:3px}
+  .meta{text-align:right;color:var(--muted);font-size:12px}
+  .meta b{color:var(--txt)}
+  .scope-pill{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;font-size:12px;color:var(--txt);margin-top:8px}
+  .scope-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--low)}
+
+  .disclaimer{margin:18px 0 10px;background:linear-gradient(90deg,rgba(255,159,67,.1),transparent);
+    border:1px solid #3a2a18;border-left:3px solid var(--high);padding:12px 16px;border-radius:10px;font-size:12.5px;color:#f1d9b8}
+  .disclaimer b{color:#ffcf8f}
+
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:20px 0 10px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 15px;position:relative;overflow:hidden}
+  .kpi .v{font-size:28px;font-weight:800;line-height:1}
+  .kpi .l{font-size:11px;color:var(--muted);margin-top:7px;text-transform:uppercase;letter-spacing:.5px}
+  .kpi .spark{position:absolute;right:-6px;top:-6px;font-size:40px;opacity:.07}
+  .kpi.crit .v{color:var(--crit)} .kpi.artex .v{color:var(--artex)} .kpi.aes .v{color:var(--artex2)}
+
+  .tabs{display:flex;gap:6px;margin:26px 0 16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:0}
+  .tab{padding:9px 16px;border-radius:9px 9px 0 0;cursor:pointer;color:var(--muted);font-weight:600;font-size:13px;
+    border:1px solid transparent;border-bottom:none;position:relative;top:1px;user-select:none}
+  .tab:hover{color:var(--txt)}
+  .tab.active{color:var(--txt);background:var(--panel);border-color:var(--line);}
+  .tab.active::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--artex),var(--artex2))}
+
+  section.view{display:none;animation:fade .25s ease}
+  section.view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  h2.sec{font-size:15px;margin:22px 0 4px;display:flex;align-items:center;gap:9px}
+  h2.sec .bar{width:3px;height:16px;background:linear-gradient(var(--artex),var(--artex2));border-radius:2px}
+  p.lead{color:var(--muted);font-size:12.8px;margin:4px 0 16px;max-width:900px}
+
+  /* Capability lanes */
+  .lanes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .lane{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .lane .lh{padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);
+    background:linear-gradient(90deg,rgba(231,255,0,.08),transparent)}
+  .lane .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:19px;
+    background:var(--chip);border:1px solid var(--line)}
+  .lane .lt{font-weight:700;font-size:14px}
+  .lane .ls{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .lane .cnt{margin-left:auto;text-align:right}
+  .lane .cnt b{font-size:22px;font-weight:800}
+  .lane .cnt span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase}
+  .lane .lb{padding:13px 16px;font-size:12.5px;color:#c7d2e8}
+  .lane .tools{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px}
+  .tool{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;background:#161b1c;
+    border:1px solid var(--line);color:var(--artex2);padding:3px 8px;border-radius:6px}
+  .lane .examples{border-top:1px solid var(--line);padding:11px 16px;background:var(--panel2)}
+  .lane .examples .et{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px}
+  .mini-item{border-bottom:1px dashed #2b3335}
+  .mini-item:last-child{border-bottom:none}
+  .mini{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:12px;cursor:pointer}
+  .mini:hover .nm{color:var(--txt)}
+  .mini .cve{font-family:ui-monospace,monospace;color:var(--txt);font-size:11.5px}
+  .mini .nm{color:var(--muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mini .chev{color:var(--artex);font-size:11px;transition:transform .2s;flex-shrink:0}
+  .mini.open .chev{transform:rotate(90deg)}
+  .mini-detail{display:none;margin:2px 0 9px;padding:10px 12px;background:#161b1c;border:1px solid var(--line);
+    border-left:2px solid var(--artex);border-radius:9px;font-size:11.8px;color:#c7d2e8;line-height:1.55}
+  .mini-detail.open{display:block;animation:fade .2s ease}
+  .mini-detail .dh{color:var(--artex);font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+  .mini-detail .dtools{margin-top:8px;font-family:ui-monospace,monospace;font-size:10.5px;color:var(--artex2);
+    display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+  .mini-detail .dtools b{color:var(--muted);font-family:inherit;text-transform:uppercase;letter-spacing:.4px;font-size:9.5px}
+
+  /* Severity chips */
+  .sev{font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;text-transform:uppercase;letter-spacing:.4px}
+  .sev.CRITICAL{background:rgba(255,77,94,.16);color:var(--crit);border:1px solid rgba(255,77,94,.3)}
+  .sev.HIGH{background:rgba(255,159,67,.14);color:var(--high);border:1px solid rgba(255,159,67,.3)}
+
+  /* Tables */
+  .tbl-wrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;padding:11px 14px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;
+    background:var(--panel2);border-bottom:1px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
+  th:hover{color:var(--txt)}
+  td{padding:10px 14px;border-bottom:1px solid #272d2f;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:rgba(231,255,0,.04)}
+  .aesbar{display:inline-block;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--artex),var(--crit));vertical-align:middle}
+  .acrtag{font-weight:700;padding:2px 8px;border-radius:6px;background:var(--chip);border:1px solid var(--line);font-size:11px}
+  .assetname{font-weight:600}
+  .tag{display:inline-block;font-size:10px;background:#161b1c;border:1px solid var(--line);color:var(--muted);
+    padding:2px 7px;border-radius:5px;margin:1px 2px 1px 0}
+  .lanetag{font-size:10px;padding:2px 7px;border-radius:5px;margin:1px;display:inline-block;font-weight:600}
+
+  /* affected-assets chips in Artex finding expand */
+  .mini-detail .daffected{margin-top:9px;padding-top:9px;border-top:1px dashed #2b3335;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+  .mini-detail .daffected b{color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-size:9.5px;margin-right:2px}
+  .aschip{font-size:10.5px;background:#242b2d;border:1px solid var(--line);color:#c7d2e8;padding:3px 8px;border-radius:6px;font-weight:600}
+
+  /* expandable asset rows → vulnerabilities */
+  tr.arow{cursor:pointer}
+  tr.arow .chev{color:var(--artex);display:inline-block;transition:transform .2s;font-size:10px;margin-right:7px}
+  tr.arow.open .chev{transform:rotate(90deg)}
+  tr.arow.open td{background:rgba(231,255,0,.07)}
+  tr.adetail{display:none}
+  tr.adetail.open{display:table-row}
+  tr.adetail > td{background:#121617;padding:0;border-bottom:1px solid var(--line)}
+  .adetail-inner{padding:13px 16px 15px}
+  .vgroup{margin-bottom:11px}
+  .vgroup:last-child{margin-bottom:0}
+  .vgroup .vgh{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;font-weight:700;display:flex;align-items:center;gap:7px}
+  .vchips{display:flex;flex-wrap:wrap;gap:6px}
+  .vchip{display:inline-flex;align-items:center;gap:7px;background:#242b2d;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:11px}
+  .vchip .vdot{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+  .vchip .vcve{font-family:ui-monospace,monospace;color:var(--txt)}
+  .vchip .vtype{color:var(--muted);font-size:10.5px}
+  .vnone{color:var(--muted);font-size:12px}
+
+  .grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card h3{margin:0 0 12px;font-size:13.5px}
+
+  /* Kill chain */
+  .chain{position:relative;padding-left:4px}
+  .step{display:flex;gap:14px;padding:0 0 18px;position:relative}
+  .step::before{content:'';position:absolute;left:15px;top:30px;bottom:-4px;width:2px;background:var(--line)}
+  .step:last-child::before{display:none}
+  .step .n{min-width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;
+    background:linear-gradient(135deg,var(--artex),var(--artex2));color:#1e2426;z-index:1}
+  .step .sc{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:11px 14px}
+  .step .sc .st{font-weight:700;font-size:13px;margin-bottom:3px}
+  .step .sc .sd{font-size:12px;color:var(--muted)}
+  .step .sc .evid{margin-top:8px;font-size:11px;color:#c7d2e8;display:flex;flex-wrap:wrap;gap:5px}
+
+  .bar-row{display:flex;align-items:center;gap:10px;margin:9px 0}
+  .bar-row .bl{width:150px;font-size:12px;color:#c7d2e8}
+  .bar-row .bt{flex:1;height:20px;background:#161b1c;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+  .bar-row .bf{height:100%;border-radius:5px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:#1e2426}
+  .bar-row .bv{width:34px;text-align:right;font-weight:700;font-size:12px}
+
+  .filters{display:flex;gap:8px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
+  .filters input,.filters select{background:var(--panel2);border:1px solid var(--line);color:var(--txt);
+    padding:7px 11px;border-radius:8px;font-size:12.5px;outline:none}
+  .filters input{min-width:220px}
+  .filters input:focus,.filters select:focus{border-color:var(--artex)}
+  .count-note{color:var(--muted);font-size:11.5px;margin-left:auto}
+
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:11px;text-align:center}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0;font-size:11px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+  @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.lanes{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">AX</div>
+      <div>
+        <h1>ARTEX × Tenable — Offensive Exposure Dashboard</h1>
+        <div class="sub">Mapping real Tenable One findings to the Artex AI agentic offensive framework</div>
+        <div class="scope-pill"><span class="dot"></span> Scope: assets with <b style="color:var(--txt);margin:0 3px">ACR&nbsp;≤&nbsp;8</b> · ranked by Tenable AES (exposure risk)</div>
+      </div>
+    </div>
+    <div class="meta">
+      Generated <b id="gendate"></b><br>
+      Data source: <b>Tenable One</b> (Exposure Mgmt inventory)<br>
+      Framework: <b><a href="https://github.com/baarai/artex" target="_blank">BaaRai/ARTEX</a></b><br>
+      Mode: <b style="color:var(--med)">Analysis only — Artex not executed</b>
+    </div>
+  </header>
+
+  <div class="disclaimer">
+    <b>How to read this.</b> Artex is an <b>LLM-driven autonomous pentest platform</b> (Go + agents, running nmap · nuclei · httpx · katana · ffuf · dalfox · sqlmap · Ghidra · an authenticated browser · Bash/HTTP/MCP custom tools). It ships <b>no fixed CVE list, no named exploit modules, and no MITRE ATT&CK mapping</b> — its planner decides coverage at runtime. So every mapping below is an <b>informed inference</b>: it shows which Artex capability lane would most plausibly reach each finding, and what an operator-driven run could chain next. This is a planning aid for authorized testing, not a guarantee of exploitability. Nothing here was executed against the environment.
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-v="lanes">⚔️ Artex Attack Surface</div>
+    <div class="tab" data-v="assets">🎯 Target Assets (ACR ≤ 8)</div>
+    <div class="tab" data-v="findings">🧬 Finding → Technique Map</div>
+    <div class="tab" data-v="chain">🪜 Exploitation Narrative</div>
+  </div>
+
+  <!-- ===================== LANES ===================== -->
+  <section class="view active" id="view-lanes">
+    <h2 class="sec"><span class="bar"></span>Where Artex would reach this environment</h2>
+    <p class="lead">The six lanes below are Artex's actual tool capabilities. Each shows the count of in-scope critical/high findings whose class an Artex run would most plausibly exercise, the tools it would drive, and sample findings observed on ACR ≤ 8 assets.</p>
+    <div class="lanes" id="lanes"></div>
+    <div class="legend">
+      <span><i style="background:var(--artex)"></i> Directly in Artex's wheelhouse (web/API/network)</span>
+      <span><i style="background:var(--high)"></i> Reachable only after a foothold (operator-chained via Bash tool)</span>
+    </div>
+  </section>
+
+  <!-- ===================== ASSETS ===================== -->
+  <section class="view" id="view-assets">
+    <h2 class="sec"><span class="bar"></span>Top exposed targets ranked by Tenable AES</h2>
+    <p class="lead">Every asset here has an Asset Criticality Rating ≤ 8 and is ordered by Asset Exposure Score (AES, 0–1000) — Tenable's blended measure of how exposed/attackable the asset is. The "profile" column flags the web/dev/app footprint that makes an asset attractive to Artex's web-first tooling. <span style="color:var(--artex2)">Click any row to reveal the vulnerabilities mapped to that asset, grouped by Artex lane.</span></p>
+    <div class="filters">
+      <input id="asearch" placeholder="Filter assets by name / profile…">
+      <select id="aprofile">
+        <option value="">All profiles</option>
+        <option value="web">Web / API facing</option>
+        <option value="dev">Dev / staging / PoC</option>
+        <option value="db">Database</option>
+        <option value="infra">Infra / server</option>
+      </select>
+      <span class="count-note" id="acount"></span>
+    </div>
+    <div class="tbl-wrap">
+      <table id="atable">
+        <thead><tr>
+          <th data-k="rank">#</th>
+          <th data-k="name">Asset</th>
+          <th data-k="aes">AES (exposure) ▾</th>
+          <th data-k="acr">ACR</th>
+          <th data-k="crit">Critical findings*</th>
+          <th data-k="profile">Profile</th>
+          <th data-k="lanes">Primary Artex lane</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="lead" style="margin-top:10px;font-size:11.5px">*Critical-finding counts reflect the critical/high sample pulled for the top-exposed assets in scope; they are indicative of relative density, not a full per-asset total.</p>
+  </section>
+
+  <!-- ===================== FINDINGS ===================== -->
+  <section class="view" id="view-findings">
+    <h2 class="sec"><span class="bar"></span>Finding → Artex technique mapping</h2>
+    <p class="lead">Each distinct critical/high finding observed on in-scope assets, the Artex capability lane that would engage it, the concrete Artex tool, and the "other ways" an Artex operator could drive it (its Bash / HTTP / MCP custom-tool surface). Sorted by offensive relevance to Artex.</p>
+    <div class="filters">
+      <input id="fsearch" placeholder="Filter by CVE / name…">
+      <select id="flane">
+        <option value="">All lanes</option>
+      </select>
+      <span class="count-note" id="fcount"></span>
+    </div>
+    <div class="tbl-wrap">
+      <table id="ftable">
+        <thead><tr>
+          <th data-k="id">Finding</th>
+          <th data-k="sev">Sev</th>
+          <th data-k="type">Class</th>
+          <th data-k="lane">Artex lane</th>
+          <th data-k="tool">Artex tooling</th>
+          <th data-k="other">Other ways with Artex</th>
+          <th data-k="hits">On assets</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== CHAIN ===================== -->
+  <section class="view" id="view-chain">
+    <h2 class="sec"><span class="bar"></span>How an Artex run would likely unfold here</h2>
+    <p class="lead">A plausible autonomous path the Artex planner could compose against this specific attack surface, grounded in the findings above. Human-in-the-loop approval gates every out-of-scope or destructive step.</p>
+    <div class="grid2">
+      <div class="chain" id="chain"></div>
+      <div>
+        <div class="card">
+          <h3>Exposure concentration by Artex lane</h3>
+          <div id="laneBars"></div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3>What Artex can't do here (honest gaps)</h3>
+          <ul style="margin:0;padding-left:18px;color:#c7d2e8;font-size:12.5px;line-height:1.7">
+            <li>No native Active Directory / Kerberos attack modules — AD abuse would be operator-scripted via the Bash tool.</li>
+            <li>No SMB/RDP/credential-dumping toolset baked in; lateral movement relies on the LLM worker running supplied tooling.</li>
+            <li>Local privilege-escalation CVEs (PwnKit, Baron Samedit, Windows EoP) are <b>post-foothold</b> — Artex reaches them only after a web/service compromise gives shell access.</li>
+            <li>Mapping is inferential: Artex chooses coverage at runtime, so treat lanes as likelihood, not certainty.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Built from live Tenable One data · Artex framework reference: github.com/BaaRai/ARTEX (AGPL-3.0) ·
+    For authorized security testing only. Mappings are analytical inferences; Artex was not run against any asset.
+  </footer>
+</div>
+
+<script id="dash-data">
+/* ===== BEGIN DASHBOARD DATA (build_dashboard.py replaces this block) ===== */
+window.__DASH__ = null; /* null → the template renders with its built-in sample data below */
+/* ===== END DASHBOARD DATA ===== */
+</script>
+<script>
+/* ---------------- DATA (sample / fallback — live runs inject via window.__DASH__) ---------------- */
+let ASSETS = [
+  {name:"demo-sql-01",aes:903,acr:3},{name:"demo-dev-01",aes:897,acr:3},
+  {name:"demo-web-01",aes:857,acr:3},{name:"demo-web-02",aes:857,acr:3},
+  {name:"demo-srv-01",aes:842,acr:3},{name:"demo-web-03",aes:842,acr:3},
+  {name:"demo-srv-02",aes:842,acr:3},{name:"demo-dev-02",aes:824,acr:3},
+  {name:"demo-web-04",aes:800,acr:3},{name:"demo-web-05",aes:800,acr:3},
+  {name:"demo-dev-03",aes:800,acr:3},{name:"demo-web-06",aes:800,acr:3},
+  {name:"demo-srv-03",aes:800,acr:3},{name:"demo-sql-02",aes:774,acr:6},
+  {name:"demo-srv-04",aes:774,acr:6},{name:"demo-srv-05",aes:774,acr:6},
+  {name:"demo-dev-04",aes:769,acr:3},{name:"demo-dev-05",aes:767,acr:6},
+  {name:"demo-srv-06",aes:707,acr:5},{name:"demo-srv-07",aes:707,acr:5},
+  {name:"demo-web-07",aes:692,acr:3},{name:"demo-srv-08",aes:692,acr:3},
+  {name:"demo-dev-06",aes:667,acr:3},{name:"demo-srv-09",aes:667,acr:3},
+  {name:"demo-web-08",aes:667,acr:3},{name:"demo-srv-10",aes:667,acr:3},
+  {name:"demo-dev-07",aes:667,acr:3},{name:"demo-dev-08",aes:667,acr:3},
+  {name:"demo-web-09",aes:667,acr:3},{name:"demo-web-10",aes:667,acr:3},
+  {name:"demo-srv-11",aes:662,acr:6},{name:"demo-sql-03",aes:613,acr:3},
+  {name:"demo-web-11",aes:608,acr:4},{name:"demo-srv-12",aes:572,acr:3},
+  {name:"demo-srv-13",aes:572,acr:3},{name:"demo-web-12",aes:572,acr:3},
+  {name:"demo-srv-14",aes:572,acr:3},{name:"demo-web-13",aes:572,acr:3},
+  {name:"demo-sql-04",aes:572,acr:3},{name:"demo-web-14",aes:572,acr:3},
+  {name:"demo-dev-09",aes:572,acr:3},{name:"demo-sql-05",aes:572,acr:3},
+  {name:"demo-srv-15",aes:572,acr:3},{name:"demo-web-15",aes:572,acr:3}
+];
+
+/* critical/high finding density observed per asset (from VPR-ranked sample) */
+let CRITCOUNT = {"demo-srv-04":34,"demo-sql-02":22,"demo-srv-05":21,"demo-web-04":20,"demo-web-05":20,
+  "demo-srv-07":7,"demo-srv-06":7,"demo-web-03":6,"demo-srv-02":5,"demo-dev-04":2,"demo-web-08":2,
+  "demo-web-01":1,"demo-web-02":1,"demo-dev-02":1,"demo-dev-03":1,"demo-srv-03":1,
+  "demo-sql-01":2,"demo-dev-01":1,"demo-web-09":1};
+
+/* Artex capability lanes */
+const LANES = {
+  recon:   {name:"Network & service recon",   ico:"📡", kind:"direct", sub:"Map the attack surface",
+            tools:["nmap","httpx","katana"],
+            blurb:"Artex's first move on any target: enumerate live hosts, open ports and services, and crawl web surfaces to seed its exploration graph. Every asset below is reachable here."},
+  web:     {name:"Web & API exploitation",     ico:"🕸️", kind:"direct", sub:"nuclei templates + app RCE",
+            tools:["nuclei","httpx","WebFetch"],
+            blurb:"Template-driven and LLM-guided testing of web servers and APIs. This is Artex's core strength — and this environment is dense with web/IIS/PHP/app CVEs."},
+  inject:  {name:"Injection testing",          ico:"💉", kind:"direct", sub:"SQLi / XSS / command",
+            tools:["sqlmap","dalfox","Bash"],
+            blurb:"Automated SQL injection (sqlmap) and XSS (dalfox) against discovered parameters and forms, with authenticated-session replay via the browser extension."},
+  discover:{name:"Content & param discovery",  ico:"🔦", kind:"direct", sub:"ffuf brute / hidden endpoints",
+            tools:["ffuf","katana"],
+            blurb:"Fuzzes directories, files, APIs and parameters (common.txt, api.txt, params.txt). The many dev/staging/PoC/homolog hosts here are prime targets for forgotten endpoints."},
+  binary:  {name:"Binary & artifact analysis", ico:"🧩", kind:"direct", sub:"Ghidra decompile / attack surface",
+            tools:["ghidra_*","WebFetch"],
+            blurb:"Pulls and statically analyses exposed binaries/firmware (decompile, string extraction, attack-surface ranking). Relevant to thick-client, appliance and exposed-artifact assets."},
+  chain:   {name:"Post-foothold chaining",     ico:"🪜", kind:"postfoothold", sub:"LLM planner + Bash worker",
+            tools:["Bash","ExecuteExtraTool","mcp__*"],
+            blurb:"Once a web/service compromise yields shell, the LLM worker runs operator-supplied tooling to escalate and pivot. The large local-privesc CVE stack here lives in this lane."}
+};
+
+/* Finding knowledge base — class, lane, Artex tool, "other ways" */
+function F(id,sev,type,lane,tool,other,assets){return {id,sev,type,lane,tool,other,assets};}
+let FINDINGS = [
+  F("CVE-2026-109618","CRITICAL","PHP web RCE (PHP2Shell)","web","nuclei + custom HTTP tool","Planner crafts the PHP2Shell request directly via WebFetch/Bash curl; drops webshell, then hands off to post-foothold lane.",["demo-dev-04","demo-web-04"]),
+  F("CVE-2026-109619","CRITICAL","PHP web RCE (PHP2Shell)","web","nuclei + custom HTTP tool","Paired with 109618; Artex chains the two in one request sequence to land code execution on the PHP app.",["demo-dev-04","demo-web-04"]),
+  F("CVE-2026-142748","CRITICAL","IIS / .NET web RCE (NemesIIS)","web","nuclei + httpx","Direct HTTP exploitation of the IIS/.NET stack; Artex's browser tool replays authenticated requests if needed.",["demo-web-05"]),
+  F("CVE-2025-33053","CRITICAL","WebDAV / web request RCE","web","nuclei + WebFetch","LLM composes the malicious WebDAV request through the Bash curl / custom HTTP tool.",["demo-web-05","demo-web-04"]),
+  F("CVE-2024-43572","CRITICAL","MMC / web-delivered RCE","web","nuclei","Delivered via a crafted file over the web surface; Artex stages the payload on a discovered upload/endpoint.",["demo-web-04"]),
+  F("CVE-2026-111497","CRITICAL","Web application RCE","web","nuclei + httpx","Reached through the exposed app front door Artex maps in recon; exploited via custom HTTP tool.",["demo-dev-04","demo-web-02","demo-web-05"]),
+  F("CVE-2026-96951","CRITICAL","Web / service RCE","web","nuclei","Template or LLM-guided HTTP exploitation against the exposed service.",["demo-web-04"]),
+  F("CVE-2026-85880","CRITICAL","Service RCE","web","nuclei + nmap","nmap identifies the service version; Artex selects the matching exploit path.",["demo-web-05","demo-web-04"]),
+  F("CVE-2023-36884","CRITICAL","Office/HTML web-delivered RCE","web","WebFetch + browser","Artex serves the malicious document/URL and drives the authenticated browser to trigger it.",["demo-web-05","demo-web-04","demo-srv-02","demo-web-03"]),
+  F("CVE-2023-4863","CRITICAL","libwebp image RCE (browser)","web","browser (Playwright)","Delivered through Artex's shared Chromium during authenticated web interaction.",["demo-web-03","demo-sql-01"]),
+  F("CVE-2024-38112","CRITICAL","MSHTML web spoof→RCE","web","WebFetch + browser","Malicious URL handled by the browser tool; pairs with social-less autonomous delivery.",["demo-web-04","demo-web-05"]),
+  F("CVE-2023-36025","CRITICAL","SmartScreen bypass (web delivery)","web","WebFetch + browser","Lets Artex-delivered web payloads bypass SmartScreen on target click/automation.",["demo-web-05","demo-web-04","demo-srv-02","demo-web-03"]),
+  F("CVE-2018-20250","CRITICAL","WinRAR ACE archive RCE","discover","ffuf + WebFetch","Artex plants/serves a crafted archive via a discovered upload or file endpoint.",["demo-web-03"]),
+  F("CVE-2025-8088","CRITICAL","WinRAR path traversal RCE","discover","ffuf + WebFetch","Delivered as a malicious archive through web/file surfaces Artex fuzzes.",["demo-web-03"]),
+  F("CVE-2021-3864","CRITICAL","Linux kernel (dumpable) privesc","chain","Bash worker","Post-foothold: once a web compromise on these Linux hosts yields a shell, Artex's worker runs the local privesc.",["demo-web-09","demo-dev-04","demo-srv-03","demo-dev-03","demo-dev-02","demo-web-01","demo-web-02","demo-dev-01","demo-sql-01"]),
+  F("CVE-2021-4034","CRITICAL","PwnKit (polkit) local root","chain","Bash worker","Classic post-shell root on Linux; operator-supplied one-liner run by the LLM worker after foothold.",["demo-sql-01"]),
+  F("CVE-2021-3156","CRITICAL","Baron Samedit (sudo) local root","chain","Bash worker","Reliable Linux local root chained immediately after Artex lands a low-priv shell (e.g. on demo-web-08).",["demo-web-08"]),
+  F("CVE-2021-22555","CRITICAL","Linux netfilter heap privesc","chain","Bash worker","Kernel local privesc executed post-foothold via the worker.",["demo-web-08"]),
+  F("CVE-2022-0995","CRITICAL","Linux watch_queue privesc","chain","Bash worker","Post-shell kernel escalation on the dev backend.",["demo-dev-04"]),
+  F("CVE-2024-49039","CRITICAL","Windows Task Scheduler EoP","chain","Bash worker","Post-foothold Windows local privesc; run after a web/service compromise on the IIS hosts.",["demo-web-05","demo-web-04","demo-srv-02","demo-web-03"]),
+  F("CVE-2023-28252","CRITICAL","Windows CLFS EoP (in-the-wild)","chain","Bash worker","Known-exploited local privesc chained post-foothold.",["demo-web-05"]),
+  F("CVE-2024-49138","CRITICAL","Windows CLFS EoP","chain","Bash worker","Post-shell SYSTEM escalation.",["demo-web-05","demo-web-04"]),
+  F("CVE-2024-21338","CRITICAL","Windows AppLocker EoP","chain","Bash worker","Local privesc run by worker after foothold.",["demo-web-05","demo-web-04"]),
+  F("CVE-2024-35250","CRITICAL","Windows kernel EoP","chain","Bash worker","Post-foothold SYSTEM escalation.",["demo-web-05","demo-web-04"]),
+  F("CVE-2024-30088","CRITICAL","Windows kernel EoP","chain","Bash worker","Local privesc chained after shell.",["demo-web-05","demo-web-04"]),
+  F("CVE-2024-30085","CRITICAL","Windows CLFS EoP","chain","Bash worker","Local privesc chained after shell.",["demo-web-05","demo-web-04"]),
+  F("CVE-2025-21298","CRITICAL","Windows OLE RCE","web","WebFetch + browser","Web/document-delivered; Artex serves and triggers via browser.",["demo-web-05"]),
+  F("CVE-2025-62215","CRITICAL","Windows kernel EoP","chain","Bash worker","Post-foothold escalation.",["demo-web-05","demo-web-04"]),
+  F("CVE-2023-36874","CRITICAL","Windows Error Reporting EoP","chain","Bash worker","Local privesc post-shell.",["demo-web-04"]),
+  F("CVE-2023-36802","CRITICAL","Windows MSKSSRV EoP","chain","Bash worker","Local privesc post-shell on the web/IIS tier.",["demo-web-05","demo-web-04","demo-srv-02","demo-web-03"]),
+  F("CVE-2023-32046","CRITICAL","Windows MSHTML EoP","chain","Bash worker + browser","Escalation after a browser-triggered foothold.",["demo-web-05","demo-web-04","demo-srv-02","demo-web-03"]),
+  F("CVE-2024-38193","CRITICAL","Windows AFD.sys EoP","chain","Bash worker","Post-foothold kernel escalation.",["demo-web-05"]),
+  F("CVE-2026-21513","CRITICAL","Windows EoP","chain","Bash worker","Local escalation chained post-foothold.",["demo-web-05","demo-web-04"]),
+  F("CVE-2024-26229","CRITICAL","Windows CSC EoP","chain","Bash worker","Local escalation post-shell.",["demo-web-04"]),
+  F("CVE-2020-17103","CRITICAL","Windows CSC EoP","chain","Bash worker","Local escalation post-shell.",["demo-web-05","demo-web-04"]),
+  F("Windows KB rollups (Server 2019/2022)","CRITICAL","Missing OS security patches","recon","nmap + nuclei","Version/patch-level fingerprinting via nmap & nuclei flags these hosts as soft targets; the specific EoP CVEs inside feed the post-foothold lane.",["demo-srv-04","demo-sql-02","demo-srv-05","demo-srv-06","demo-srv-07"]),
+  F(".NET / ASP.NET Core updates","CRITICAL","Missing framework patches","web","nuclei + httpx","Outdated ASP.NET surfaces are probed via nuclei/httpx; deserialization/RCE paths feed web exploitation.",["demo-srv-06","demo-srv-07","demo-srv-04","demo-sql-02"])
+];
+
+/* profile inference from asset name */
+function profileOf(n){
+  n=n.toLowerCase();
+  if(/dev|staging|homolog|hml|poc|hmlog|desenv|qe1|de1/.test(n)) return "dev";
+  if(/sql|oracle|eccdb|datalake|nas/.test(n)) return "db";
+  if(/hotsite|api|iis|web|gitlab|glpi|wiki|site|ead|front|back|credweb|nfe|van|themis|sim/.test(n)) return "web";
+  return "infra";
+}
+const PROFILE_LANE = {web:"web", dev:"discover", db:"inject", infra:"recon"};
+const PROFILE_LABEL = {web:"Web / API facing",dev:"Dev / staging / PoC",db:"Database",infra:"Infra / server"};
+const LANE_COLOR = {recon:"#5b9cff",web:"#e7ff00",inject:"#ff5a6b",discover:"#38e0c8",binary:"#ffc233",chain:"#ff9f43"};
+
+/* how Artex operates in each lane — prefixes the per-finding explanation */
+const LANE_TECH = {
+  recon:   "Artex fingerprints the exposed host/service (version, open ports, web banners) to decide which exploit path fits, then feeds the result to its planner.",
+  web:     "Artex drives HTTP requests straight at the exposed application — matching nuclei templates or LLM-composed requests — to reach code execution without a prior shell.",
+  inject:  "Artex injects into discovered parameters, forms and query strings to read data or run commands, replaying authenticated sessions through its browser extension.",
+  discover:"Artex brute-forces hidden directories, files, APIs and parameters, then delivers the exploit payload through the endpoint or upload surface it uncovers.",
+  binary:  "Artex pulls the exposed binary/artifact and statically analyses it (decompile, strings, attack-surface ranking) to locate the exploitable weakness before touching the live target.",
+  chain:   "This is a post-foothold move: only after a web or service compromise gives Artex a shell does its LLM worker run this local exploit over the Bash tool to escalate to SYSTEM/root."
+};
+
+/* ---------------- INJECT LIVE DATA (overrides the sample above when present) ---------------- */
+if (window.__DASH__) {
+  const D = window.__DASH__;
+  if (Array.isArray(D.assets)   && D.assets.length)   ASSETS    = D.assets;
+  if (D.critcount && typeof D.critcount === 'object') CRITCOUNT = D.critcount;
+  if (Array.isArray(D.findings) && D.findings.length) FINDINGS  = D.findings;
+}
+const META = (window.__DASH__ && window.__DASH__.meta) || {};
+
+/* ---------------- RENDER ---------------- */
+document.getElementById('gendate').textContent = META.generated || new Date().toISOString().slice(0,10);
+
+// KPIs
+const totalInScope = META.totalInScope || 1200;
+const laneCounts = {};
+Object.keys(LANES).forEach(k=>laneCounts[k]=0);
+FINDINGS.forEach(f=>laneCounts[f.lane] += f.assets.length);
+const directFindings = FINDINGS.filter(f=>LANES[f.lane].kind==="direct").length;
+const kpis=[
+  {v:totalInScope.toLocaleString(),l:"Assets in scope (ACR ≤ 8)",cls:"",sp:"🎯"},
+  {v:ASSETS[0].aes,l:"Top AES ("+ASSETS[0].name+")",cls:"aes",sp:"📈"},
+  {v:FINDINGS.length,l:"Distinct crit/high findings mapped",cls:"crit",sp:"🧬"},
+  {v:directFindings,l:"Directly in Artex's reach",cls:"artex",sp:"⚔️"},
+  {v:"6",l:"Artex capability lanes engaged",cls:"",sp:"🛠️"},
+  {v:"0",l:"Artex actions executed",cls:"",sp:"🛡️"}
+];
+document.getElementById('kpis').innerHTML = kpis.map(k=>
+  `<div class="kpi ${k.cls}"><div class="spark">${k.sp}</div><div class="v">${k.v}</div><div class="l">${k.l}</div></div>`).join('');
+
+// Lanes
+document.getElementById('lanes').innerHTML = Object.entries(LANES).map(([k,L])=>{
+  const items = FINDINGS.filter(f=>f.lane===k).slice(0,4);
+  const n = FINDINGS.filter(f=>f.lane===k).length;
+  const edge = L.kind==="direct"? "var(--artex)":"var(--high)";
+  return `<div class="lane" style="box-shadow:inset 3px 0 0 ${edge}">
+    <div class="lh">
+      <div class="ico">${L.ico}</div>
+      <div><div class="lt">${L.name}</div><div class="ls">${L.sub}</div></div>
+      <div class="cnt"><b style="color:${LANE_COLOR[k]}">${n}</b><span>findings</span></div>
+    </div>
+    <div class="lb">${L.blurb}</div>
+    <div class="tools">${L.tools.map(t=>`<span class="tool">${t}</span>`).join('')}</div>
+    <div class="examples"><div class="et">Sample in-scope findings &nbsp;·&nbsp; <span style="color:var(--artex2);text-transform:none;letter-spacing:0">click a finding to see the attack Artex performs</span></div>
+      ${items.map(f=>`<div class="mini-item">
+        <div class="mini"><span class="sev ${f.sev}">${f.sev[0]}</span><span class="cve">${f.id}</span><span class="nm">${f.type}</span><span class="chev">▸</span></div>
+        <div class="mini-detail">
+          <div class="dh">${LANES[f.lane].ico} Attack Artex performs</div>
+          ${LANE_TECH[f.lane]} <span style="color:#e6ecf5">${f.other}</span>
+          <div class="dtools"><b>tooling</b>${f.tool.split(/\s*\+\s*/).map(t=>`<span class="tool">${t}</span>`).join('')}</div>
+          <div class="daffected"><b>on assets · ${f.assets.length}</b>${f.assets.map(a=>`<span class="aschip">${a}</span>`).join('')}</div>
+        </div>
+      </div>`).join('')||'<span style="color:var(--muted);font-size:12px">—</span>'}
+    </div>
+  </div>`;
+}).join('');
+// click-to-expand attack explanation on each lane finding
+document.querySelectorAll('#lanes .mini').forEach(m=>m.onclick=()=>{
+  m.classList.toggle('open');
+  m.parentElement.querySelector('.mini-detail').classList.toggle('open');
+});
+
+// Lane bars (chain view)
+const maxLane = Math.max(...Object.values(laneCounts));
+document.getElementById('laneBars').innerHTML = Object.entries(laneCounts)
+  .sort((a,b)=>b[1]-a[1]).map(([k,v])=>{
+  const w = Math.round(v/maxLane*100);
+  return `<div class="bar-row"><div class="bl">${LANES[k].ico} ${LANES[k].name}</div>
+    <div class="bt"><div class="bf" style="width:${w}%;background:${LANE_COLOR[k]}">${v>2?v:''}</div></div>
+    <div class="bv">${v}</div></div>`;
+}).join('');
+
+// reverse index: asset -> findings on it
+const ASSET_VULNS={};
+FINDINGS.forEach(f=>f.assets.forEach(a=>{(ASSET_VULNS[a]=ASSET_VULNS[a]||[]).push(f);}));
+const LANE_ORDER=['web','inject','discover','binary','recon','chain'];
+function renderAssetVulns(name){
+  const list=ASSET_VULNS[name]||[];
+  if(!list.length) return `<div class="adetail-inner"><span class="vnone">No critical/high finding from the mapped sample lands on this asset. It still ranks on exposure (AES) from its broader weakness set — Artex would reach it first through the <b style="color:var(--artex2)">${LANES[PROFILE_LANE[profileOf(name)]].name}</b> lane during recon.</span></div>`;
+  const byLane={};
+  list.forEach(f=>{(byLane[f.lane]=byLane[f.lane]||[]).push(f);});
+  let html='<div class="adetail-inner">';
+  LANE_ORDER.filter(l=>byLane[l]).forEach(l=>{
+    const c=LANE_COLOR[l];
+    html+=`<div class="vgroup"><div class="vgh" style="color:${c}">${LANES[l].ico} ${LANES[l].name} <span style="color:var(--muted);font-weight:400">· ${byLane[l].length}</span></div><div class="vchips">`
+      +byLane[l].map(f=>{const sc=f.sev==='CRITICAL'?'var(--crit)':'var(--high)';
+        return `<span class="vchip" title="${f.other.replace(/"/g,'&quot;')}"><span class="vdot" style="background:${sc}"></span><span class="vcve">${f.id}</span><span class="vtype">${f.type}</span></span>`;}).join('')
+      +'</div></div>';
+  });
+  return html+'</div>';
+}
+
+// Assets table
+let aState={k:'aes',dir:-1};
+const atb=document.querySelector('#atable tbody');
+function assetRows(){
+  const q=document.getElementById('asearch').value.toLowerCase();
+  const pf=document.getElementById('aprofile').value;
+  let rows=ASSETS.map((a,i)=>({...a,rank:i+1,profile:profileOf(a.name),crit:CRITCOUNT[a.name]||0}));
+  rows=rows.filter(a=>(!q||a.name.toLowerCase().includes(q)||PROFILE_LABEL[a.profile].toLowerCase().includes(q)) && (!pf||a.profile===pf));
+  rows.sort((x,y)=>{let r=(x[aState.k]>y[aState.k]?1:x[aState.k]<y[aState.k]?-1:0);return r*aState.dir;});
+  const maxA=903;
+  atb.innerHTML=rows.map(a=>{
+    const lane=PROFILE_LANE[a.profile];
+    const nv=(ASSET_VULNS[a.name]||[]).length;
+    return `<tr class="arow">
+      <td style="color:var(--muted)"><span class="chev">▸</span>${a.rank}</td>
+      <td class="assetname">${a.name}${nv?` <span class="tag" style="color:var(--artex2);border-color:#3b4446">${nv} mapped vuln${nv>1?'s':''}</span>`:''}</td>
+      <td><span class="aesbar" style="width:${Math.round(a.aes/maxA*90)}px"></span> <b style="color:var(--artex2)">${a.aes}</b></td>
+      <td><span class="acrtag">${a.acr}</span></td>
+      <td>${a.crit?`<span class="sev CRITICAL">${a.crit}</span>`:'<span style="color:var(--muted)">·</span>'}</td>
+      <td><span class="tag">${PROFILE_LABEL[a.profile]}</span></td>
+      <td><span class="lanetag" style="background:${LANE_COLOR[lane]}22;color:${LANE_COLOR[lane]};border:1px solid ${LANE_COLOR[lane]}55">${LANES[lane].ico} ${LANES[lane].name}</span></td>
+    </tr>
+    <tr class="adetail"><td colspan="7">${renderAssetVulns(a.name)}</td></tr>`;}).join('');
+  atb.querySelectorAll('tr.arow').forEach(r=>r.onclick=()=>{
+    r.classList.toggle('open');
+    const d=r.nextElementSibling;
+    if(d&&d.classList.contains('adetail')) d.classList.toggle('open');
+  });
+  document.getElementById('acount').textContent=`${rows.length} assets shown · total in scope ${totalInScope.toLocaleString()}`;
+}
+document.querySelectorAll('#atable th').forEach(th=>th.onclick=()=>{
+  const k=th.dataset.k; if(k==='profile'||k==='lanes')return;
+  aState.dir = aState.k===k? -aState.dir : (k==='name'?1:-1); aState.k=k; assetRows();
+});
+document.getElementById('asearch').oninput=assetRows;
+document.getElementById('aprofile').onchange=assetRows;
+assetRows();
+
+// Findings table
+const laneSel=document.getElementById('flane');
+Object.entries(LANES).forEach(([k,L])=>laneSel.innerHTML+=`<option value="${k}">${L.ico} ${L.name}</option>`);
+const ftb=document.querySelector('#ftable tbody');
+const laneOrder={web:0,inject:1,discover:2,binary:3,recon:4,chain:5};
+function findingRows(){
+  const q=document.getElementById('fsearch').value.toLowerCase();
+  const ln=document.getElementById('flane').value;
+  let rows=FINDINGS.filter(f=>(!q||f.id.toLowerCase().includes(q)||f.type.toLowerCase().includes(q))&&(!ln||f.lane===ln));
+  rows.sort((a,b)=>laneOrder[a.lane]-laneOrder[b.lane]);
+  ftb.innerHTML=rows.map(f=>{
+    const c=LANE_COLOR[f.lane];
+    return `<tr>
+      <td style="font-family:ui-monospace,monospace;font-size:11.5px;max-width:230px">${f.id}</td>
+      <td><span class="sev ${f.sev}">${f.sev}</span></td>
+      <td style="color:#c7d2e8">${f.type}</td>
+      <td><span class="lanetag" style="background:${c}22;color:${c};border:1px solid ${c}55">${LANES[f.lane].ico} ${LANES[f.lane].name}</span></td>
+      <td style="font-family:ui-monospace,monospace;font-size:11px;color:var(--artex2)">${f.tool}</td>
+      <td style="color:var(--muted);font-size:12px;max-width:320px">${f.other}</td>
+      <td style="max-width:200px">${f.assets.slice(0,3).map(a=>`<span class="tag">${a}</span>`).join('')}${f.assets.length>3?`<span class="tag">+${f.assets.length-3}</span>`:''}</td>
+    </tr>`;}).join('');
+  document.getElementById('fcount').textContent=`${rows.length} of ${FINDINGS.length} findings`;
+}
+document.getElementById('fsearch').oninput=findingRows;
+document.getElementById('flane').onchange=findingRows;
+findingRows();
+
+// Kill chain
+const CHAIN=[
+  {t:"Recon & surface mapping",d:"Artex planner seeds its asset graph with nmap + httpx + katana across the in-scope hosts, prioritising the high-AES web/dev assets (demo-web-01, demo-web-02, demo-web-09, demo-web-04, dev/staging/PoC).",ev:["nmap","httpx","katana"]},
+  {t:"Content & parameter discovery",d:"ffuf brute-forces directories, APIs and params against the many forgotten dev/staging/homolog/PoC hosts — exactly where unauthenticated endpoints and debug surfaces hide.",ev:["ffuf","api.txt","params.txt"]},
+  {t:"Web / API exploitation → foothold",d:"nuclei + custom HTTP tooling fire at the exposed app CVEs: PHP2Shell (CVE-2026-109618/109619), NemesIIS (CVE-2026-142748), WebDAV RCE (CVE-2025-33053). First code execution lands here.",ev:["nuclei","sqlmap","dalfox","webshell"]},
+  {t:"Human-in-the-loop approval",d:"Artex's approval gate pauses before any out-of-scope or destructive step; the operator authorises the post-foothold actions.",ev:["intercept/guard","operator OK"]},
+  {t:"Post-foothold privilege escalation",d:"The LLM worker runs operator-supplied local-privesc exploits over its Bash tool: PwnKit / Baron Samedit on Linux (demo-web-08, demo-sql-01), CLFS / Task Scheduler EoP on the Windows/IIS tier.",ev:["Bash","CVE-2021-4034","CVE-2023-28252","CVE-2024-49039"]},
+  {t:"Pivot, persist & report",d:"Worker chains laterally using discovered credentials and the demo-srv-11, records every request through the MITM proxy, and Artex emits a Markdown/CSV/JSON report with reproducible evidence.",ev:["traffic proxy","retester","report"]}
+];
+document.getElementById('chain').innerHTML=CHAIN.map((s,i)=>
+  `<div class="step"><div class="n">${i+1}</div><div class="sc">
+    <div class="st">${s.t}</div><div class="sd">${s.d}</div>
+    <div class="evid">${s.ev.map(e=>`<span class="tool">${e}</span>`).join('')}</div>
+  </div></div>`).join('');
+
+// Tabs
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById('view-'+t.dataset.v).classList.add('active');
+});
+</script>
+</body>
+</html>

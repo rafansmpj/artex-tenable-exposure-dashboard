@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+# generated dashboards and collected tenant data - never commit real runs
+data.json
+artex-tenable-dashboard*.html
+artex-reports/
+/tmp/
