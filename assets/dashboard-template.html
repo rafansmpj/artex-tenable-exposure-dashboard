@@ -186,7 +186,7 @@
       <div>
         <h1>ARTEX × Tenable — Offensive Exposure Dashboard</h1>
         <div class="sub">Mapping real Tenable One findings to the Artex AI agentic offensive framework</div>
-        <div class="scope-pill"><span class="dot"></span> Scope: assets with <b style="color:var(--txt);margin:0 3px">ACR&nbsp;≤&nbsp;8</b> · ranked by Tenable AES (exposure risk)</div>
+        <div class="scope-pill"><span class="dot"></span> Scope: assets with <b class="scopelbl" style="color:var(--txt);margin:0 3px">ACR&nbsp;≥&nbsp;8</b> · ranked by Tenable AES (exposure risk)</div>
       </div>
     </div>
     <div class="meta">
@@ -205,7 +205,7 @@
 
   <div class="tabs" id="tabs">
     <div class="tab active" data-v="lanes">⚔️ Artex Attack Surface</div>
-    <div class="tab" data-v="assets">🎯 Target Assets (ACR ≤ 8)</div>
+    <div class="tab" data-v="assets">🎯 Target Assets (<span class="scopelbl">ACR ≥ 8</span>)</div>
     <div class="tab" data-v="findings">🧬 Finding → Technique Map</div>
     <div class="tab" data-v="chain">🪜 Exploitation Narrative</div>
   </div>
@@ -213,7 +213,7 @@
   <!-- ===================== LANES ===================== -->
   <section class="view active" id="view-lanes">
     <h2 class="sec"><span class="bar"></span>Where Artex would reach this environment</h2>
-    <p class="lead">The six lanes below are Artex's actual tool capabilities. Each shows the count of in-scope critical/high findings whose class an Artex run would most plausibly exercise, the tools it would drive, and sample findings observed on ACR ≤ 8 assets.</p>
+    <p class="lead">The six lanes below are Artex's actual tool capabilities. Each shows the count of in-scope critical/high findings whose class an Artex run would most plausibly exercise, the tools it would drive, and sample findings observed on <span class="scopelbl">ACR ≥ 8</span> assets.</p>
     <div class="lanes" id="lanes"></div>
     <div class="legend">
       <span><i style="background:var(--artex)"></i> Directly in Artex's wheelhouse (web/API/network)</span>
@@ -224,7 +224,7 @@
   <!-- ===================== ASSETS ===================== -->
   <section class="view" id="view-assets">
     <h2 class="sec"><span class="bar"></span>Top exposed targets ranked by Tenable AES</h2>
-    <p class="lead">Every asset here has an Asset Criticality Rating ≤ 8 and is ordered by Asset Exposure Score (AES, 0–1000) — Tenable's blended measure of how exposed/attackable the asset is. The "profile" column flags the web/dev/app footprint that makes an asset attractive to Artex's web-first tooling. <span style="color:var(--artex2)">Click any row to reveal the vulnerabilities mapped to that asset, grouped by Artex lane.</span></p>
+    <p class="lead">Every asset here is in the high-criticality tier (<span class="scopelbl">ACR ≥ 8</span>) and is ordered by Asset Exposure Score (AES, 0–1000) — Tenable's blended measure of how exposed/attackable the asset is. The "profile" column flags the web/dev/app footprint that makes an asset attractive to Artex's web-first tooling. <span style="color:var(--artex2)">Click any row to reveal the vulnerabilities mapped to that asset, grouped by Artex lane.</span></p>
     <div class="filters">
       <input id="asearch" placeholder="Filter assets by name / profile…">
       <select id="aprofile">
@@ -318,28 +318,28 @@ window.__DASH__ = null; /* null → the template renders with its built-in sampl
 <script>
 /* ---------------- DATA (sample / fallback — live runs inject via window.__DASH__) ---------------- */
 let ASSETS = [
-  {name:"demo-sql-01",aes:903,acr:3},{name:"demo-dev-01",aes:897,acr:3},
-  {name:"demo-web-01",aes:857,acr:3},{name:"demo-web-02",aes:857,acr:3},
-  {name:"demo-srv-01",aes:842,acr:3},{name:"demo-web-03",aes:842,acr:3},
-  {name:"demo-srv-02",aes:842,acr:3},{name:"demo-dev-02",aes:824,acr:3},
-  {name:"demo-web-04",aes:800,acr:3},{name:"demo-web-05",aes:800,acr:3},
-  {name:"demo-dev-03",aes:800,acr:3},{name:"demo-web-06",aes:800,acr:3},
-  {name:"demo-srv-03",aes:800,acr:3},{name:"demo-sql-02",aes:774,acr:6},
-  {name:"demo-srv-04",aes:774,acr:6},{name:"demo-srv-05",aes:774,acr:6},
-  {name:"demo-dev-04",aes:769,acr:3},{name:"demo-dev-05",aes:767,acr:6},
-  {name:"demo-srv-06",aes:707,acr:5},{name:"demo-srv-07",aes:707,acr:5},
-  {name:"demo-web-07",aes:692,acr:3},{name:"demo-srv-08",aes:692,acr:3},
-  {name:"demo-dev-06",aes:667,acr:3},{name:"demo-srv-09",aes:667,acr:3},
-  {name:"demo-web-08",aes:667,acr:3},{name:"demo-srv-10",aes:667,acr:3},
-  {name:"demo-dev-07",aes:667,acr:3},{name:"demo-dev-08",aes:667,acr:3},
-  {name:"demo-web-09",aes:667,acr:3},{name:"demo-web-10",aes:667,acr:3},
-  {name:"demo-srv-11",aes:662,acr:6},{name:"demo-sql-03",aes:613,acr:3},
-  {name:"demo-web-11",aes:608,acr:4},{name:"demo-srv-12",aes:572,acr:3},
-  {name:"demo-srv-13",aes:572,acr:3},{name:"demo-web-12",aes:572,acr:3},
-  {name:"demo-srv-14",aes:572,acr:3},{name:"demo-web-13",aes:572,acr:3},
-  {name:"demo-sql-04",aes:572,acr:3},{name:"demo-web-14",aes:572,acr:3},
-  {name:"demo-dev-09",aes:572,acr:3},{name:"demo-sql-05",aes:572,acr:3},
-  {name:"demo-srv-15",aes:572,acr:3},{name:"demo-web-15",aes:572,acr:3}
+  {name:"demo-sql-01",aes:903,acr:9},{name:"demo-dev-01",aes:897,acr:9},
+  {name:"demo-web-01",aes:857,acr:9},{name:"demo-web-02",aes:857,acr:9},
+  {name:"demo-srv-01",aes:842,acr:9},{name:"demo-web-03",aes:842,acr:9},
+  {name:"demo-srv-02",aes:842,acr:9},{name:"demo-dev-02",aes:824,acr:9},
+  {name:"demo-web-04",aes:800,acr:9},{name:"demo-web-05",aes:800,acr:9},
+  {name:"demo-dev-03",aes:800,acr:9},{name:"demo-web-06",aes:800,acr:9},
+  {name:"demo-srv-03",aes:800,acr:9},{name:"demo-sql-02",aes:774,acr:8},
+  {name:"demo-srv-04",aes:774,acr:8},{name:"demo-srv-05",aes:774,acr:8},
+  {name:"demo-dev-04",aes:769,acr:9},{name:"demo-dev-05",aes:767,acr:8},
+  {name:"demo-srv-06",aes:707,acr:10},{name:"demo-srv-07",aes:707,acr:10},
+  {name:"demo-web-07",aes:692,acr:9},{name:"demo-srv-08",aes:692,acr:9},
+  {name:"demo-dev-06",aes:667,acr:9},{name:"demo-srv-09",aes:667,acr:9},
+  {name:"demo-web-08",aes:667,acr:9},{name:"demo-srv-10",aes:667,acr:9},
+  {name:"demo-dev-07",aes:667,acr:9},{name:"demo-dev-08",aes:667,acr:9},
+  {name:"demo-web-09",aes:667,acr:9},{name:"demo-web-10",aes:667,acr:9},
+  {name:"demo-srv-11",aes:662,acr:8},{name:"demo-sql-03",aes:613,acr:9},
+  {name:"demo-web-11",aes:608,acr:8},{name:"demo-srv-12",aes:572,acr:9},
+  {name:"demo-srv-13",aes:572,acr:9},{name:"demo-web-12",aes:572,acr:9},
+  {name:"demo-srv-14",aes:572,acr:9},{name:"demo-web-13",aes:572,acr:9},
+  {name:"demo-sql-04",aes:572,acr:9},{name:"demo-web-14",aes:572,acr:9},
+  {name:"demo-dev-09",aes:572,acr:9},{name:"demo-sql-05",aes:572,acr:9},
+  {name:"demo-srv-15",aes:572,acr:9},{name:"demo-web-15",aes:572,acr:9}
 ];
 
 /* critical/high finding density observed per asset (from VPR-ranked sample) */
@@ -442,6 +442,8 @@ if (window.__DASH__) {
   if (Array.isArray(D.findings) && D.findings.length) FINDINGS  = D.findings;
 }
 const META = (window.__DASH__ && window.__DASH__.meta) || {};
+const SCOPE = META.scope || ('ACR \u2265 ' + (META.acrMin != null ? META.acrMin : 8));
+document.querySelectorAll('.scopelbl').forEach(el=>el.textContent=SCOPE);
 
 /* ---------------- RENDER ---------------- */
 document.getElementById('gendate').textContent = META.generated || new Date().toISOString().slice(0,10);
@@ -453,7 +455,7 @@ Object.keys(LANES).forEach(k=>laneCounts[k]=0);
 FINDINGS.forEach(f=>laneCounts[f.lane] += f.assets.length);
 const directFindings = FINDINGS.filter(f=>LANES[f.lane].kind==="direct").length;
 const kpis=[
-  {v:totalInScope.toLocaleString(),l:"Assets in scope (ACR ≤ 8)",cls:"",sp:"🎯"},
+  {v:totalInScope.toLocaleString(),l:"Assets in scope ("+SCOPE+")",cls:"",sp:"🎯"},
   {v:ASSETS[0].aes,l:"Top AES ("+ASSETS[0].name+")",cls:"aes",sp:"📈"},
   {v:FINDINGS.length,l:"Distinct crit/high findings mapped",cls:"crit",sp:"🧬"},
   {v:directFindings,l:"Directly in Artex's reach",cls:"artex",sp:"⚔️"},

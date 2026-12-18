@@ -1,8 +1,8 @@
 # ARTEX x Tenable Offensive Exposure Dashboard - Claude Skill for Claude Desktop and Claude Code
 
-A Claude skill for Claude Desktop / claude.ai and Claude Code that works with the Tenable Hexa AI MCP to answer one question for a security team — **given our real Tenable exposure, how could an autonomous AI pentest framework like Artex attack this environment, and which assets are the softest targets?**
+A Claude skill for Claude Desktop / claude.ai and Claude Code that works with the Tenable Hexa AI MCP to answer one question for a security team — **given our real Tenable exposure, how could an autonomous AI pentest framework like Artex attack this environment, and which of our most business-critical assets are the most exposed targets?**
 
-**Version 1.0.0** · see [CHANGELOG](CHANGELOG.md)
+**Version 2.0.0** · see [CHANGELOG](CHANGELOG.md)
 
 ## What it does
 
@@ -10,7 +10,7 @@ A Claude skill for Claude Desktop / claude.ai and Claude Code that works with th
 
 The skill builds an interactive dashboard from Tenable data only:
 
-- **Target assets.** Tenable One assets with an Asset Criticality Rating (ACR) of 8 or lower, ranked by Asset Exposure Score (AES, 0–1000). Each asset gets a profile (web/API, dev/staging/PoC, database, infra) and its primary Artex lane. Click a row to see its vulnerabilities grouped by lane.
+- **Target assets.** Tenable One assets with an Asset Criticality Rating (ACR) of 8 or higher (the high-criticality tier: 8, 9 and 10), ranked by Asset Exposure Score (AES, 0–1000). Each asset gets a profile (web/API, dev/staging/PoC, database, infra) and its primary Artex lane. Click a row to see its vulnerabilities grouped by lane.
 - **Critical/high findings.** Active critical and high findings on the top-exposed assets, ranked by VPR.
 - **Six Artex capability lanes.** Every distinct finding is mapped to one lane: network & service recon, web & API exploitation, injection testing, content & parameter discovery, binary & artifact analysis, and post-foothold chaining. Each finding shows the Artex tooling and a one-line explanation of how an Artex run would drive it.
 - **Post-foothold stays post-foothold.** Local privilege-escalation CVEs (PwnKit, Baron Samedit, Windows CLFS / Task Scheduler / kernel EoP…) are never shown as directly reachable. They sit in the `chain` lane, reachable only after a web or service foothold.
@@ -50,7 +50,7 @@ The repository root is the skill: `SKILL.md`, `references/` (Artex framework not
 ### 3. Configure
 
 - Make sure the Tenable MCP connector is active in the same Claude environment.
-- Optional: a different ACR threshold (default ≤ 8) or a tag to narrow the scope. The scope pill on the dashboard reflects it.
+- Optional: a different ACR threshold (default ≥ 8, set as `meta.acrMin`) or a tag to narrow the scope. The dashboard's scope labels follow it, and the builder rejects any asset below the threshold.
 
 ### 4. Where files go
 
@@ -65,13 +65,13 @@ The repository root is the skill: `SKILL.md`, `references/` (Artex framework not
 "Build the ARTEX x Tenable offensive exposure dashboard"
 "How could Artex exploit our environment, based on Tenable?"
 "Map our Tenable critical findings to Artex capabilities"
-"Rank our exploitable assets with ACR ≤ 8 by AES for an Artex engagement"
+"Rank our critical assets (ACR 8 or higher) by AES for an Artex engagement"
 "Monte o dashboard de exposição ofensiva Artex com os dados do Tenable"
 ```
 
 **How a run works**
 
-1. **Collect assets** — Tenable One assets with ACR ≤ 8, sorted by AES, plus the total in scope.
+1. **Collect assets** — Tenable One assets with ACR ≥ 8, sorted by AES, plus the total in scope.
 2. **Collect findings** — active critical/high findings on the top-AES assets, sorted by VPR.
 3. **Map** — each distinct finding goes to one Artex lane following [`references/finding-mapping.md`](references/finding-mapping.md).
 4. **Assemble** `data.json` (`assets`, `critcount`, `findings`, `meta`).
@@ -79,7 +79,7 @@ The repository root is the skill: `SKILL.md`, `references/` (Artex framework not
 
 ## Outputs
 
-- `artex-tenable-dashboard.html` — standalone interactive dashboard (dark, Tenable-branded; all CSS/JS/data embedded, opens offline). Four tabs: Artex Attack Surface, Target Assets (ACR ≤ 8), Finding → Technique Map, Exploitation Narrative.
+- `artex-tenable-dashboard.html` — standalone interactive dashboard (dark, Tenable-branded; all CSS/JS/data embedded, opens offline). Four tabs: Artex Attack Surface, Target Assets (ACR ≥ 8), Finding → Technique Map, Exploitation Narrative.
 - `data.json` — the collected and mapped data the dashboard was built from.
 
 ## Data flows
@@ -99,7 +99,7 @@ All environment data is read through the Tenable MCP connected to your Claude en
 bash tests/run_demo.sh
 ```
 
-This builds the dashboard from the fictional demo dataset and checks the data injection, lane rules (local privilege escalation stays in `chain`), AES ordering, ACR scope, the honesty footer, and that an invalid lane is rejected.
+This builds the dashboard from the fictional demo dataset and checks the data injection, lane rules (local privilege escalation stays in `chain`), AES ordering, ACR scope (every asset ACR ≥ 8), the honesty footer, and that an invalid lane or an asset below the ACR floor is rejected.
 
 ## Repository layout
 
