@@ -14,7 +14,7 @@ Usage:
 data.json schema
 ----------------
 {
-  "assets":   [ {"name": "demo-web-02", "aes": 857, "acr": 3}, ... ],   # ranked by aes desc
+  "assets":   [ {"name": "demo-web-02", "aes": 857, "acr": 8}, ... ],   # ACR >= acrMin, ranked by aes desc
   "critcount":{ "demo-srv-04": 34, "demo-web-04": 20, ... },                  # crit/high density per asset
   "findings": [                                                      # distinct crit/high findings
      {"id": "CVE-2026-109618", "sev": "CRITICAL",
@@ -25,7 +25,9 @@ data.json schema
       "assets": ["demo-dev-04", "demo-web-04"]},
      ...
   ],
-  "meta": { "generated": "2026-12-17", "totalInScope": 1200 }
+  "meta": { "generated": "2026-12-17", "totalInScope": 1200,
+            "acrMin": 8,                    # scope floor (default 8); assets below it are rejected
+            "scope": "ACR ≥ 8" }            # optional label override for the dashboard
 }
 """
 import argparse, json, os, re, sys
@@ -49,7 +51,13 @@ def validate(data):
         if f.get("lane") not in VALID_LANES:
             errs.append(f"findings[{i}].lane '{f.get('lane')}' not in {sorted(VALID_LANES)}")
     data.setdefault("critcount", {})
-    data.setdefault("meta", {})
+    meta = data.setdefault("meta", {})
+    acr_min = meta.setdefault("acrMin", 8)
+    low = [a.get("name", "?") for a in data.get("assets", [])
+           if isinstance(a.get("acr"), (int, float)) and a["acr"] < acr_min]
+    if low:
+        errs.append(f"{len(low)} asset(s) have ACR below {acr_min} (scope is ACR >= {acr_min}); "
+                    f"check the search filter: {', '.join(low[:5])}")
     return errs
 
 

@@ -1,8 +1,8 @@
 ---
 name: artex-tenable-exposure-dashboard
 metadata:
-  version: "1.0.0"
-description: Builds the ARTEX x Tenable Offensive Exposure Dashboard — a standalone, Tenable-branded HTML dashboard that pulls Tenable One (Exposure Management) assets with ACR of 8 or lower ranked by AES exposure risk, pulls their critical/high findings, and maps each finding to the Artex AI agentic offensive framework (github.com/BaaRai/ARTEX) so the viewer can see how the environment could be exploited by Artex's capabilities and other Artex techniques. ALWAYS use this skill when the user mentions Artex together with Tenable, an "offensive exposure" or "red team exposure" dashboard, mapping Tenable vulnerabilities to Artex, "how can my environment be exploited" from Tenable data, Artex attack-surface or capability-lane views, or ranking exploitable assets (ACR filter, AES/exposure ranking) for an Artex engagement — even if they don't name the dashboard explicitly. This is analysis only; it never runs Artex. Also triggers in Portuguese (dashboard de exposição ofensiva Artex, mapear vulnerabilidades Tenable para Artex).
+  version: "2.0.0"
+description: Builds the ARTEX x Tenable Offensive Exposure Dashboard — a standalone Tenable-branded HTML page that pulls Tenable One (Exposure Management) assets with ACR of 8 or higher ranked by AES exposure risk, pulls their critical/high findings, and maps each finding to the Artex AI agentic offensive framework (github.com/BaaRai/ARTEX) so the viewer can see how the environment could be exploited by Artex's capabilities and other Artex techniques. ALWAYS use this skill when the user mentions Artex together with Tenable, an "offensive exposure" or "red team exposure" dashboard, mapping Tenable vulnerabilities to Artex, "how can my environment be exploited" from Tenable data, Artex attack-surface or capability-lane views, or ranking exploitable assets (ACR filter, AES/exposure ranking) for an Artex engagement, even if they do not name the dashboard. This is analysis only; it never runs Artex. Also triggers in Portuguese (dashboard de exposição ofensiva Artex, mapear vulnerabilidades Tenable para Artex).
 ---
 
 # ARTEX x Tenable Offensive Exposure Dashboard
@@ -13,11 +13,11 @@ Version: see `VERSION` (changes in `CHANGELOG.md`).
 
 A single self-contained HTML dashboard (dark, Tenable-branded) that answers one question:
 **given our real Tenable exposure, how could the Artex autonomous offensive framework attack
-this environment, and which assets are the softest targets?** It is a planning aid for
+this environment, and which of our most business-critical assets are the most exposed targets?** It is a planning aid for
 *authorized* testing — it maps findings to Artex capabilities but **never runs Artex**.
 
 The dashboard has four tabs: Artex Attack Surface (six capability lanes, each finding
-click-to-expand with the attack Artex performs + affected assets), Target Assets (ACR <= 8
+click-to-expand with the attack Artex performs + affected assets), Target Assets (ACR >= 8
 ranked by AES, each row click-to-expand to its vulnerabilities grouped by lane), Finding ->
 Technique Map, and an Exploitation Narrative.
 
@@ -27,7 +27,7 @@ that (the template's banner already does). Do not imply Artex has a module named
 
 ## Workflow
 
-### Step 1 — Collect in-scope assets (ACR <= 8, ranked by AES)
+### Step 1 — Collect in-scope assets (ACR >= 8, ranked by AES)
 
 Use the Tenable **Exposure Management** tools (prefix `tenable_one_`), not VM/workbenches —
 AES and ACR live on the Tenable One inventory. ACR = Asset Criticality Rating; AES = Asset
@@ -35,16 +35,20 @@ Exposure Score (0–1000), Tenable's blended exposure-risk measure = the ranking
 
 ```
 tenable_one_search_assets(
-  filters = '[{"property":"acr","operator":"<=","value":[8]},
+  filters = '[{"property":"acr","operator":">=","value":[8]},
               {"property":"aes","operator":"exists","value":[]}]',
   sort = "aes:desc",
   limit = 60)
 ```
 
 Record the **total** (the "Found N assets (total: X...)" count → `meta.totalInScope`) and,
-for each returned asset, its `name`, `aes`, `acr`, and `asset_id` (needed for Step 2). If the
-user names a different ACR threshold or a tag, adjust the filter accordingly and reflect it
-in the scope pill.
+for each returned asset, its `name`, `aes`, `acr`, and `asset_id` (needed for Step 2).
+The scope is deliberately the **high-criticality** tier (ACR 8, 9 and 10): these are the assets
+whose compromise hurts the business most, so an attacker reaching them is what matters. Every
+returned asset should have `acr >= 8`; if any comes back lower, the filter operator is wrong.
+If the user names a different ACR threshold, adjust the filter and set `meta.acrMin` to it in
+Step 4 — the dashboard's scope labels and the build script's check both follow that value.
+For a tag-based scope, also set `meta.scope` to the label to show (e.g. `"ACR ≥ 8 · tag: DMZ"`).
 
 ### Step 2 — Collect their critical/high findings
 
@@ -79,17 +83,19 @@ Write `data.json`:
 
 ```json
 {
-  "assets":    [ {"name":"demo-web-02","aes":857,"acr":3}, ... ],
+  "assets":    [ {"name":"demo-web-02","aes":857,"acr":8}, ... ],
   "critcount": { "demo-web-04":20, "demo-srv-04":34, ... },
   "findings":  [ {"id":"CVE-2026-109618","sev":"CRITICAL","type":"PHP web RCE (PHP2Shell)",
                   "lane":"web","tool":"nuclei + custom HTTP tool",
                   "other":"Planner crafts the request via WebFetch/Bash curl; drops webshell...",
                   "assets":["demo-dev-04","demo-web-04"]}, ... ],
-  "meta":      { "generated":"<today>", "totalInScope": <total from Step 1> }
+  "meta":      { "generated":"<today>", "totalInScope": <total from Step 1>, "acrMin": 8 }
 }
 ```
 
 `assets` must stay sorted by AES descending (the table and the Top-AES KPI rely on it).
+`meta.acrMin` defaults to 8; the build script rejects any asset whose `acr` is below it, so a
+wrong-direction filter can't slip into the dashboard unnoticed.
 
 ### Step 5 — Render the dashboard
 
