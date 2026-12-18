@@ -3,67 +3,67 @@
   {
    "name": "demo-sql-01",
    "aes": 903,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-dev-01",
    "aes": 897,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-web-01",
    "aes": 857,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-web-02",
    "aes": 857,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-srv-01",
    "aes": 842,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-web-03",
    "aes": 842,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-srv-02",
    "aes": 842,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-dev-02",
    "aes": 824,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-web-04",
    "aes": 800,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-web-05",
    "aes": 800,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-dev-03",
    "aes": 800,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-web-06",
    "aes": 800,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-srv-03",
    "aes": 800,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-sql-02",
@@ -83,7 +83,7 @@
   {
    "name": "demo-dev-04",
    "aes": 769,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-dev-05",
@@ -103,52 +103,52 @@
   {
    "name": "demo-web-07",
    "aes": 692,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-srv-08",
    "aes": 692,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-dev-06",
    "aes": 667,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-srv-09",
    "aes": 667,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-web-08",
    "aes": 667,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-srv-10",
    "aes": 667,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-dev-07",
    "aes": 667,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-dev-08",
    "aes": 667,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-web-09",
    "aes": 667,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-web-10",
    "aes": 667,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-srv-11",
@@ -158,7 +158,7 @@
   {
    "name": "demo-sql-03",
    "aes": 613,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-web-11",
@@ -168,57 +168,57 @@
   {
    "name": "demo-srv-12",
    "aes": 572,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-srv-13",
    "aes": 572,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-web-12",
    "aes": 572,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-srv-14",
    "aes": 572,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-web-13",
    "aes": 572,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-sql-04",
    "aes": 572,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-web-14",
    "aes": 572,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-dev-09",
    "aes": 572,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-sql-05",
    "aes": 572,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-srv-15",
    "aes": 572,
-   "acr": 9
+   "acr": 8
   },
   {
    "name": "demo-web-15",
    "aes": 572,
-   "acr": 9
+   "acr": 8
   }
  ],
  "critcount": {

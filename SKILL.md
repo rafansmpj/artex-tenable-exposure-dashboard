@@ -83,7 +83,7 @@ Write `data.json`:
 
 ```json
 {
-  "assets":    [ {"name":"demo-web-02","aes":857,"acr":9}, ... ],
+  "assets":    [ {"name":"demo-web-02","aes":857,"acr":8}, ... ],
   "critcount": { "demo-web-04":20, "demo-srv-04":34, ... },
   "findings":  [ {"id":"CVE-2026-109618","sev":"CRITICAL","type":"PHP web RCE (PHP2Shell)",
                   "lane":"web","tool":"nuclei + custom HTTP tool",

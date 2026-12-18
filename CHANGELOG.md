@@ -35,7 +35,7 @@ Use `python3 scripts/bump_version.py <major|minor|patch> "summary"` to bump all 
 - Builder check: `build_dashboard.py` rejects any asset whose ACR is below `meta.acrMin`, so a wrong-direction search filter can't reach the dashboard. Covered by a new test in `tests/check_demo.py`.
 ### Changed
 - **Scope flipped to the high-criticality tier: assets with ACR ≥ 8 (8, 9 and 10)** instead of ACR ≤ 8. The `tenable_one_search_assets` filter now uses `">="`. Data files built for the old ACR ≤ 8 scope are rejected by the builder.
-- Demo dataset and template fallback data moved to ACR 8–10; README, listing and SKILL.md wording updated ("most exposed business-critical targets" instead of "softest targets").
+- Demo dataset and template fallback data moved to ACR 8 (a few at 10); README, listing and SKILL.md wording updated ("most exposed business-critical targets" instead of "softest targets").
 
 
 ## [1.0.0] — 2026-12-18

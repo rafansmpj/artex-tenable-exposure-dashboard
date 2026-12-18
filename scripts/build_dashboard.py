@@ -14,7 +14,7 @@ Usage:
 data.json schema
 ----------------
 {
-  "assets":   [ {"name": "demo-web-02", "aes": 857, "acr": 9}, ... ],   # ACR >= acrMin, ranked by aes desc
+  "assets":   [ {"name": "demo-web-02", "aes": 857, "acr": 8}, ... ],   # ACR >= acrMin, ranked by aes desc
   "critcount":{ "demo-srv-04": 34, "demo-web-04": 20, ... },                  # crit/high density per asset
   "findings": [                                                      # distinct crit/high findings
      {"id": "CVE-2026-109618", "sev": "CRITICAL",
