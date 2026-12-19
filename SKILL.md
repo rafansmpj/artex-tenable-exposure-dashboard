@@ -66,7 +66,7 @@ tenable_one_search_findings(
 
 This gives finding name (usually the CVE), severity, and the asset_id it sits on. Build a
 name->assets map and a per-asset crit/high count (`critcount`). For ambiguous finding names,
-you may fetch detail with `workbenches_get_vulnerability_details` or
+you may fetch detail with `vm_explorer_get_vulnerability_details` or
 `plugins_search_plugins`, but it is usually unnecessary — the CVE id is enough to classify.
 
 ### Step 3 — Map each distinct finding to an Artex lane
