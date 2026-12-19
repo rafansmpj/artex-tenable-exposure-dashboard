@@ -71,7 +71,7 @@ The repository root is the skill: `SKILL.md`, `references/` (Artex framework not
 
 **How a run works**
 
-1. **Collect assets** — Tenable One assets with ACR ≥ 8, sorted by AES, plus the total in scope.
+1. **Collect assets** — Tenable One assets with ACR greater than or equal to 8, sorted by AES, plus the total in scope.
 2. **Collect findings** — active critical/high findings on the top-AES assets, sorted by VPR.
 3. **Map** — each distinct finding goes to one Artex lane following [`references/finding-mapping.md`](references/finding-mapping.md).
 4. **Assemble** `data.json` (`assets`, `critcount`, `findings`, `meta`).
